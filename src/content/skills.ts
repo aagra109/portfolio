@@ -6,9 +6,6 @@ export type SkillGroup = {
   skills: string[];
 };
 
-export const skillsDescription =
-  "High-impact technologies I use most to build modern, production-ready applications.";
-
 export const skillGroups: SkillGroup[] = [
   {
     title: "Languages",

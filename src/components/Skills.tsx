@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import {
   CloudCog,
   Code2,
@@ -8,15 +5,8 @@ import {
   Layers3,
   type LucideIcon,
 } from "lucide-react";
-import {
-  skillGroups,
-  skillsDescription,
-  type SkillGroupIcon,
-} from "@/content/skills";
-import { Card, CardContent } from "./ui/card";
-
-const SKILL_CARD_VIEWPORT = { once: true, amount: 0.25 } as const;
-const SKILL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+import { skillGroups, type SkillGroupIcon } from "@/content/skills";
+import RevealGroup from "./ui/RevealGroup";
 
 const skillGroupIconMap = {
   code: Code2,
@@ -25,77 +15,43 @@ const skillGroupIconMap = {
   database: Database,
 } satisfies Record<SkillGroupIcon, LucideIcon>;
 
-const Skills = () => {
-  const shouldReduceMotion = useReducedMotion();
-
-  const cardInitial = shouldReduceMotion
-    ? { opacity: 1, scale: 1 }
-    : { opacity: 0, scale: 0.98 };
-
+export default function Skills() {
   return (
     <section
       id="skills"
-      className="mx-auto w-full max-w-6xl scroll-mt-28 px-6 pb-6 pt-2 sm:px-10"
+      className="mx-auto max-w-6xl scroll-mt-28 px-5 sm:px-10"
     >
-      <h2 className="p-1 font-space-grotesk text-sm font-semibold uppercase tracking-widest text-primary sm:text-base">
+      <h2 className="flex items-center gap-3 text-3xl font-bold tracking-tight sm:text-4xl">
+        <span className="h-6 w-1.5 bg-primary sm:h-7" />
         Skills
       </h2>
-      <p className="mt-3 max-w-3xl p-1 text-base font-medium leading-7 text-foreground sm:text-lg sm:leading-8">
-        {skillsDescription}
-      </p>
-
-      <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <RevealGroup className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {skillGroups.map((group, index) => {
           const Icon = skillGroupIconMap[group.icon];
           return (
-            <motion.div
+            <div
               key={group.title}
-              className="h-full"
-              initial={cardInitial}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={SKILL_CARD_VIEWPORT}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.42,
-                      delay: index * 0.08,
-                      ease: SKILL_EASE,
-                    }
-              }
+              style={{ animationDelay: `${index * 45}ms` }}
+              className="skill-card group rounded-xl bg-foreground p-3 pt-4 text-background shadow-sm motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1 sm:p-6"
             >
-              <Card className="group relative isolate h-full overflow-hidden rounded-3xl border border-white/10 bg-stone-900/95 shadow-2xl shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-6 top-0 h-1 rounded-b-full bg-white/70"
+              <div className="flex flex-col gap-3 border-b border-white/15 pb-4 sm:flex-row sm:items-center">
+                <Icon
+                  aria-hidden
+                  className="size-6 shrink-0 text-primary motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-px motion-safe:group-hover:scale-105"
                 />
-                <CardContent className="relative z-10 p-6 pt-6">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-stone-300 text-black transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:rotate-3 group-hover:scale-110 group-hover:bg-stone-100">
-                      <Icon aria-hidden="true" className="h-5 w-5" />
-                    </span>
-                    <h3 className="font-space-grotesk text-lg font-semibold text-white sm:text-xl">
-                      {group.title}
-                    </h3>
-                  </div>
-                  <ul className="mt-5 space-y-2.5">
-                    {group.skills.map((skill) => (
-                      <li
-                        key={skill}
-                        className="text-sm font-medium text-stone-100 sm:text-base"
-                      >
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </motion.div>
+                <h3 className="text-sm font-semibold tracking-tight min-[370px]:text-base sm:text-lg lg:text-base xl:text-lg">
+                  {group.title}
+                </h3>
+              </div>
+              <ul className="mt-4 space-y-1.5 text-sm font-medium text-stone-200 sm:text-base">
+                {group.skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
           );
         })}
-      </div>
+      </RevealGroup>
     </section>
   );
-};
-
-export default Skills;
+}

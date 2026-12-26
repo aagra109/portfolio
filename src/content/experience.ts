@@ -8,13 +8,24 @@ export type ExperienceItem = {
   skills: string[];
 };
 
+export const currentExperience: ExperienceItem = {
+  role: "Software Engineer",
+  company: "HubSpot",
+  location: "Cambridge, Massachusetts",
+  companyUrl: "https://www.hubspot.com/",
+  duration: "August 2026 – Present",
+  points: [],
+  skills: [],
+};
+
 export const experiences: ExperienceItem[] = [
+  currentExperience,
   {
     role: "Software Engineer",
     company: "SoftPoint",
     companyUrl: "https://softpoint.io/",
     location: "Scottsdale, Arizona",
-    duration: "August 2025 - Present",
+    duration: "August 2025 – July 2026",
     points: [
       "Implemented an automated CI testing workflow using GitHub Actions and Pest, with a Docker-based local test environment to maintain environment parity and enforce consistent, repeatable validation on every pull request.",
       "Configured Sentry logging, custom alerts, and environment monitoring to accelerate error triage and bug resolution efficiency.",

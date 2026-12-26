@@ -1,43 +1,15 @@
 import type { Config } from "tailwindcss";
 
 const config = {
-  darkMode: "class",
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-  ],
-  prefix: "",
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
-    container: {
-      center: true,
-      padding: "2rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
       colors: {
         border: "hsl(var(--border))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        terracotta: {
-          DEFAULT: "hsl(var(--terracotta))",
-          bright: "hsl(var(--terracotta-bright))",
-        },
-        "ink-deep": {
-          DEFAULT: "hsl(var(--ink-deep))",
-          card: "hsl(var(--ink-deep-card))",
-        },
+        primary: "hsl(var(--primary))",
+        "terracotta-bright": "hsl(var(--terracotta-bright))",
       },
       borderRadius: {
         lg: "var(--radius)",

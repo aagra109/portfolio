@@ -1,3 +1,4 @@
+import { currentExperience } from "@/content/experience";
 import Experience from "@/components/Experience";
 import Introduction from "@/components/Introduction";
 import Skills from "@/components/Skills";
@@ -15,8 +16,8 @@ const Page = () => {
     description: seoConfig.description,
     worksFor: {
       "@type": "Organization",
-      name: "SoftPoint",
-      url: "https://softpoint.io/",
+      name: currentExperience.company,
+      url: currentExperience.companyUrl,
     },
     alumniOf: [
       {
