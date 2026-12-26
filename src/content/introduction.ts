@@ -1,4 +1,6 @@
-export type SocialLinkIcon = "linkedin" | "github" | "email" | "resume";
+import { seoConfig } from "@/lib/seo";
+
+export type SocialLinkIcon = "linkedin" | "github" | "email";
 
 export type SocialLink = {
   label: string;
@@ -19,22 +21,22 @@ export const aboutParagraphs: string[] = [
 export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/anshagrawal6/",
+    href: seoConfig.linkedinUrl,
     icon: "linkedin",
   },
   {
     label: "GitHub",
-    href: "https://github.com/aagra109",
+    href: seoConfig.githubUrl,
     icon: "github",
   },
   {
     label: "Email",
-    href: "mailto:ansh-agrawal@outlook.com",
+    href: `mailto:${seoConfig.email}`,
     icon: "email",
   },
-  {
-    label: "Resume",
-    href: "https://docs.google.com/document/d/1B4O0gG-3JJFWH1Um90DGE6mSuLpYLjocYXUGDyNhSw0",
-    icon: "resume",
-  },
 ];
+
+export const resume = {
+  label: "Resume",
+  href: "https://docs.google.com/document/d/1B4O0gG-3JJFWH1Um90DGE6mSuLpYLjocYXUGDyNhSw0",
+};

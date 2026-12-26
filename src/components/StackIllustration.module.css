@@ -1,0 +1,156 @@
+.button,
+.sun,
+.light {
+  fill: hsl(var(--primary));
+}
+
+.progress,
+.signals {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bracket,
+  .slash {
+    stroke-dasharray: 1;
+    animation: draw 420ms ease-out backwards;
+  }
+
+  .slash {
+    animation-delay: 300ms;
+  }
+
+  .pointer {
+    animation: click 920ms ease-in-out;
+  }
+
+  .button,
+  .sun,
+  .progress,
+  .light {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .button {
+    animation: press 260ms ease-out 660ms;
+  }
+
+  .progress {
+    transform-origin: left;
+    animation: load 2550ms ease-in-out 760ms;
+  }
+
+  .signals {
+    opacity: 1;
+    stroke-dasharray: 1 110;
+    stroke-dashoffset: 2;
+  }
+
+  .signals g {
+    animation: travel 480ms linear 840ms;
+  }
+
+  .signals g + g {
+    animation: travel 920ms ease-in-out 1580ms;
+  }
+
+  .light {
+    animation: activity 360ms ease-in-out;
+  }
+
+  .caret {
+    animation: blink 780ms steps(1) 4;
+  }
+
+  .line {
+    transform-box: fill-box;
+    animation: print 420ms steps(10) 2240ms backwards;
+  }
+
+  .line + .line {
+    animation-delay: 2700ms;
+  }
+
+  .sun {
+    animation: sunrise 530ms ease-out 2990ms;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes click {
+  0%,
+  25% {
+    transform: translate(-24px, 16px);
+  }
+  70%,
+  100% {
+    transform: translate(0, 0);
+  }
+  82% {
+    transform: translate(2px, 2px);
+  }
+}
+
+@keyframes press {
+  50% {
+    transform: scale(0.88);
+    fill: currentColor;
+  }
+}
+
+@keyframes load {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  85% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes travel {
+  to {
+    stroke-dashoffset: -102;
+  }
+}
+
+@keyframes activity {
+  50% {
+    fill: white;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0);
+  }
+}
+
+@keyframes sunrise {
+  45% {
+    transform: translateY(-4px) scale(1.12);
+  }
+}
