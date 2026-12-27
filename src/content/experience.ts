@@ -63,7 +63,7 @@ export const experiences: ExperienceItem[] = [
     location: "San Francisco, California",
     duration: "February 2025 – May 2025",
     points: [
-      "Developed reusable React.js components with interactive charts styled using Tailwind CSS for admin reports.",
+      "Developed reusable React components with interactive charts styled using Tailwind CSS for admin reports.",
       "Created RESTful APIs using NestJS and TypeScript to retrieve and aggregate employee report data with advanced filtering capabilities, ensuring seamless integration with the frontend application.",
       "Analyzed MongoDB query patterns and implemented targeted indexes to improve data retrieval performance for employee reporting dashboards.",
     ],
