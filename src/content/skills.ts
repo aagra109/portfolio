@@ -1,4 +1,10 @@
-export type SkillGroupIcon = "code" | "layers" | "cloud" | "database";
+export type SkillGroupIcon =
+  | "code"
+  | "layers"
+  | "cloud"
+  | "database"
+  | "brain"
+  | "testing";
 
 export type SkillGroup = {
   title: string;
@@ -8,23 +14,48 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Languages",
+    title: "Programming Languages",
     icon: "code",
-    skills: ["TypeScript", "Python", "JavaScript", "PHP", "SQL"],
+    skills: ["TypeScript", "JavaScript", "Python", "PHP", "HTML/CSS"],
   },
   {
-    title: "Full-Stack Web",
+    title: "Frameworks & Libraries",
     icon: "layers",
-    skills: ["React", "Next.js", "Node.js", "Express.js", "Laravel"],
+    skills: [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "NestJS",
+      "Laravel",
+      "Tailwind CSS",
+    ],
   },
   {
-    title: "Cloud & DevOps",
-    icon: "cloud",
-    skills: ["Azure", "Google Cloud", "GitHub Actions", "Docker", "Linux"],
+    title: "AI Engineering",
+    icon: "brain",
+    skills: [
+      "AI Agents",
+      "Agent Skills",
+      "Tool Calling",
+      "Context Engineering",
+      "LLM Evaluations",
+      "Generative UI",
+    ],
   },
   {
     title: "Databases",
     icon: "database",
-    skills: ["PostgreSQL", "MongoDB", "Redis", "MySQL"],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis"],
+  },
+  {
+    title: "Cloud & DevOps",
+    icon: "cloud",
+    skills: ["Azure", "GCP", "Docker", "GitHub Actions", "Git", "Linux"],
+  },
+  {
+    title: "Testing & Monitoring",
+    icon: "testing",
+    skills: ["Playwright", "Pest", "Sentry"],
   },
 ];

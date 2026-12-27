@@ -1,4 +1,6 @@
 import {
+  BrainCircuit,
+  FlaskConical,
   CloudCog,
   Code2,
   Database,
@@ -10,6 +12,8 @@ import RevealGroup from "./ui/RevealGroup";
 
 const skillGroupIconMap = {
   code: Code2,
+  brain: BrainCircuit,
+  testing: FlaskConical,
   layers: Layers3,
   cloud: CloudCog,
   database: Database,
@@ -25,29 +29,27 @@ export default function Skills() {
         <span className="h-6 w-1.5 bg-primary sm:h-7" />
         Skills
       </h2>
-      <RevealGroup className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      <RevealGroup className="mt-6 grid gap-px overflow-hidden rounded-xl bg-stone-700 shadow-sm sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, index) => {
           const Icon = skillGroupIconMap[group.icon];
           return (
             <div
               key={group.title}
               style={{ animationDelay: `${index * 45}ms` }}
-              className="skill-card group rounded-xl bg-foreground p-3 pt-4 text-background shadow-sm motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-1 sm:p-6"
+              className="skill-card group bg-foreground p-5 text-background transition-colors hover:bg-stone-800 lg:p-6"
             >
-              <div className="flex flex-col gap-3 border-b border-white/15 pb-4 sm:flex-row sm:items-center">
+              <div className="flex items-center gap-3">
                 <Icon
                   aria-hidden
                   className="size-6 shrink-0 text-primary motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-px motion-safe:group-hover:scale-105"
                 />
-                <h3 className="text-sm font-semibold tracking-tight min-[370px]:text-base sm:text-lg lg:text-base xl:text-lg">
+                <h3 className="text-base font-semibold tracking-tight xl:text-lg">
                   {group.title}
                 </h3>
               </div>
-              <ul className="mt-4 space-y-1.5 text-sm font-medium text-stone-200 sm:text-base">
-                {group.skills.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
+              <p className="mt-2 text-pretty text-[0.9375rem] leading-relaxed text-stone-200">
+                {group.skills.join(", ")}
+              </p>
             </div>
           );
         })}
