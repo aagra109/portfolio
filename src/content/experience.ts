@@ -67,7 +67,7 @@ export const experiences: ExperienceItem[] = [
       "Created RESTful APIs using NestJS and TypeScript to retrieve and aggregate employee report data with advanced filtering capabilities, ensuring seamless integration with the frontend application.",
       "Analyzed MongoDB query patterns and implemented targeted indexes to improve data retrieval performance for employee reporting dashboards.",
     ],
-    skills: ["React.js", "Tailwind CSS", "TypeScript", "NestJS", "MongoDB"],
+    skills: ["React", "Tailwind CSS", "TypeScript", "NestJS", "MongoDB"],
   },
   {
     role: "Software Engineer Intern",

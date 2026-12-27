@@ -22,7 +22,7 @@ export const skillGroups: SkillGroup[] = [
     title: "Frameworks & Libraries",
     icon: "layers",
     skills: [
-      "React.js",
+      "React",
       "Next.js",
       "Node.js",
       "Express.js",
