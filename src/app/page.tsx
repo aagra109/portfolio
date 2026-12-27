@@ -1,3 +1,4 @@
+import { skillGroups } from "@/content/skills";
 import { currentExperience } from "@/content/experience";
 import Experience from "@/components/Experience";
 import Introduction from "@/components/Introduction";
@@ -29,7 +30,7 @@ const Page = () => {
         name: "Dhirubhai Ambani Institute of Information and Communication Technology",
       },
     ],
-    knowsAbout: seoConfig.knowledgeAreas,
+    knowsAbout: skillGroups.flatMap((group) => group.skills),
   };
 
   const websiteSchema = {
